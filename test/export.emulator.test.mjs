@@ -16,7 +16,13 @@ before(async () => {
     assert.ok(process.env.FIREBASE_AUTH_EMULATOR_HOST, 'run with "npm run test:emulator"');
     const existing = await auth.listUsers();
     await auth.deleteUsers(existing.users.map((user) => user.uid));
-    await auth.createUser({ uid: 'ana', email: 'ana@example.com', password: 'secret1', displayName: 'Ana', emailVerified: true });
+    await auth.createUser({
+        uid: 'ana',
+        email: 'ana@example.com',
+        password: 'secret1',
+        displayName: 'Ana',
+        emailVerified: true
+    });
     await auth.createUser({ uid: 'bob', email: 'bob@example.com', password: 'secret2', disabled: true });
     await auth.createUser({ uid: 'phone', phoneNumber: '+34600000000' });
     await auth.setCustomUserClaims('ana', { admin: true });

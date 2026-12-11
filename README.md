@@ -44,42 +44,42 @@ for await (const user of listAllUsers({ app })) {
 }
 ```
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `app` | | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
-| `projectId` | from credentials | Firebase project id |
-| `credentials` | ADC | Path to a service account JSON file |
-| `tenantId` | | Identity Platform tenant to export |
-| `passwords` | `true` | Include `passwordHash` and `passwordSalt` |
-| `onUser` | | Callback with each exported user |
+| Option        | Default          | Description                                                                |
+| ------------- | ---------------- | -------------------------------------------------------------------------- |
+| `app`         |                  | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
+| `projectId`   | from credentials | Firebase project id                                                        |
+| `credentials` | ADC              | Path to a service account JSON file                                        |
+| `tenantId`    |                  | Identity Platform tenant to export                                         |
+| `passwords`   | `true`           | Include `passwordHash` and `passwordSalt`                                  |
+| `onUser`      |                  | Callback with each exported user                                           |
 
 ## File format
 
 ```json
 {
-  "meta": {
-    "format": "firebase-auth-export",
-    "version": 1,
-    "projectId": "my-project",
-    "tenantId": null,
-    "exportedAt": "2024-05-17T09:30:05.123Z",
-    "users": 1,
-    "passwords": true
-  },
-  "users": [
-    {
-      "uid": "ana",
-      "email": "ana@example.com",
-      "emailVerified": true,
-      "displayName": "Ana",
-      "disabled": false,
-      "metadata": { "creationTime": "Fri, 17 May 2024 09:00:00 GMT", "lastSignInTime": null },
-      "passwordHash": "…base64…",
-      "passwordSalt": "…base64…",
-      "customClaims": { "admin": true },
-      "providerData": [{ "uid": "ana@example.com", "providerId": "password", "email": "ana@example.com" }]
-    }
-  ]
+    "meta": {
+        "format": "firebase-auth-export",
+        "version": 1,
+        "projectId": "my-project",
+        "tenantId": null,
+        "exportedAt": "2024-05-17T09:30:05.123Z",
+        "users": 1,
+        "passwords": true
+    },
+    "users": [
+        {
+            "uid": "ana",
+            "email": "ana@example.com",
+            "emailVerified": true,
+            "displayName": "Ana",
+            "disabled": false,
+            "metadata": { "creationTime": "Fri, 17 May 2024 09:00:00 GMT", "lastSignInTime": null },
+            "passwordHash": "…base64…",
+            "passwordSalt": "…base64…",
+            "customClaims": { "admin": true },
+            "providerData": [{ "uid": "ana@example.com", "providerId": "password", "email": "ana@example.com" }]
+        }
+    ]
 }
 ```
 
@@ -88,19 +88,19 @@ Each user is the JSON form of a firebase-admin [`UserRecord`](https://firebase.g
 ## Security
 
 - The export contains personal data and, unless `--no-passwords` is used, password hashes. Files are written with owner-only permissions (`0600`); keep them out of version control.
-- Password hashes are only returned when the credentials have the `firebaseauth.configs.getHashConfig` permission (for example the *Firebase Authentication Admin* role). Otherwise `passwordHash` is missing or redacted.
+- Password hashes are only returned when the credentials have the `firebaseauth.configs.getHashConfig` permission (for example the _Firebase Authentication Admin_ role). Otherwise `passwordHash` is missing or redacted.
 
 ## Related packages
 
 These packages are designed to work together:
 
-| Package | What it does |
-| --- | --- |
-| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export) | Export Authentication users to JSON |
-| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup) | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
-| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON |
-| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`) |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup) | Full project backup and restore (uses all of the above) |
+| Package                                                                                 | What it does                                                                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export)           | Export Authentication users to JSON                                                         |
+| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
+| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
+| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
+| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 
