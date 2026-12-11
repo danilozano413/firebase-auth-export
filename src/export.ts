@@ -23,15 +23,15 @@ export interface ExportedUser {
     customClaims?: Record<string, unknown>;
     tokensValidAfterTime?: string;
     tenantId?: string | null;
-    providerData: {
+    providerData: Array<{
         uid: string;
         providerId: string;
         displayName?: string;
         email?: string;
         photoURL?: string;
         phoneNumber?: string;
-    }[];
-    multiFactor?: { enrolledFactors: Record<string, unknown>[] };
+    }>;
+    multiFactor?: { enrolledFactors: Array<Record<string, unknown>> };
 }
 
 export interface AuthExport {
